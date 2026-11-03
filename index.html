@@ -83,6 +83,19 @@ body.hb::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5
 .thumb{background-color:#334155}
 .warnbar{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5;border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600}
 .ad-row{padding:10px 0;border-bottom:1px solid var(--l)}
+#chips{z-index:45}#toast{z-index:70}
+#ets.view{position:fixed;inset:0;padding:0;max-width:none;margin:0;background:#000;overflow-y:auto;scroll-snap-type:y mandatory;z-index:40}
+.et{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;color:#fff;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+.et-media{position:absolute;inset:0;display:flex}
+.et-media video,.et-media img{width:100%;height:100%;object-fit:contain;background:#000;max-height:none;border-radius:0}
+.et-info{position:absolute;left:16px;right:110px;bottom:30px;text-shadow:0 1px 6px #000}.et-info b,.et-info span{display:block}
+.et-side{position:absolute;right:10px;bottom:30px;display:flex;flex-direction:column;gap:10px}
+.et-b{background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:8px 12px;font-size:.85rem}
+.et-back{position:fixed;top:12px;left:12px;z-index:46;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:16px;padding:6px 14px}
+#csheet{position:fixed;left:0;right:0;bottom:0;height:65vh;z-index:65;background:var(--s);color:var(--t);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;padding:12px 16px;max-width:900px;margin:auto}
+#csheet #clist{flex:1;overflow:auto}.cs-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.lock{font-size:.8rem;color:var(--m)}.lock.open{color:#166534;font-weight:600}
+#pimg{width:100%;max-height:60vh;object-fit:contain;border-radius:10px;background:#000;display:block}
 </style>
 </head>
 <body>
@@ -107,20 +120,21 @@ body.hb::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5
   <h1>Videos</h1>
   <p class="m">Videos posted by everyone with an account.</p>
   <div class="warnbar" id="warnbar" hidden></div>
-  <div class="row"><button class="btn" data-go="gamesview">Play mini games</button></div>
+  <div class="row"><button class="btn" data-go="gamesview">Play mini games</button><button class="btn" data-go="ets">ETs (scroll videos)</button></div>
   <div class="row"><button class="btn tab act" data-feed="all">All videos</button><button class="btn tab" data-feed="subs">Subscriptions</button></div>
   <div class="grid" id="grid"></div>
   <button id="film-btn" aria-label="Film a video">&#127916; Film</button>
-  <div id="pop" hidden><button class="btn" id="enter">Enter chips (3)</button></div>
+  <div id="pop" hidden><button class="btn" id="enter">Enter chips (3) and film</button><button class="btn gray" id="upl" style="margin-top:8px">Upload video or picture</button><input type="file" id="upfile" accept="video/*,image/*" hidden></div>
   <button class="profile-btn" id="open-profile" aria-label="Open your profile"></button>
 </main>
 
 <main id="watch" class="view">
   <button class="back" data-go="home">&larr; Back</button>
   <video id="player" controls playsinline preload="auto"></video>
+  <img id="pimg" hidden alt="">
   <h2 id="w-title" style="margin:12px 0 0"></h2>
   <div id="w-meta" class="m"></div>
-  <div class="row"><button class="btn" id="like-btn">Like (0)</button><button class="btn gray" id="wsub-btn">Subscribe</button></div>
+  <div class="row"><button class="btn" id="like-btn">Like (0)</button><button class="btn" id="cm-btn" data-comments="">Comments</button><button class="btn gray" id="wsub-btn">Subscribe</button></div>
   <div id="slot-watch">
     <section id="games">
       <h3>Mini games</h3>
@@ -131,9 +145,9 @@ body.hb::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5
         <div class="g"><button class="btn" data-game="memory">Memory match</button><span class="diff easy">Easy</span><button class="mini" data-game="memory" data-full="1">Enlarge</button></div>
         <div class="g"><button class="btn" data-game="zombie">Zombie fight</button><span class="diff medium">Medium</span><button class="mini" data-game="zombie" data-full="1">Enlarge</button></div>
         <div class="g"><button class="btn" data-game="snake">Snake</button><span class="diff medium">Medium</span><button class="mini" data-game="snake" data-full="1">Enlarge</button></div>
-        <div class="g"><button class="btn" data-game="build">Chip tower</button><span class="diff hard">Hard</span><button class="mini" data-game="build" data-full="1">Enlarge</button></div>
+        <div class="g"><button class="btn" data-game="build">Chip tower</button><span class="diff hard">Hard</span><span class="lock" data-lock="build"></span><button class="mini" data-game="build" data-full="1">Enlarge</button></div>
         <div class="g"><button class="btn" data-game="flap">Flappy hop</button><span class="diff hard">Hard</span><button class="mini" data-game="flap" data-full="1">Enlarge</button></div>
-        <div class="g"><button class="btn" data-game="dodge">Asteroid dodge</button><span class="diff hard">Hard</span><button class="mini" data-game="dodge" data-full="1">Enlarge</button></div>
+        <div class="g"><button class="btn" data-game="dodge">Asteroid dodge</button><span class="diff hard">Hard</span><span class="lock" data-lock="dodge"></span><button class="mini" data-game="dodge" data-full="1">Enlarge</button></div>
       </div>
       <div id="gbox" hidden>
         <canvas id="cv" width="320" height="320"></canvas>
@@ -146,11 +160,7 @@ body.hb::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5
       </div>
     </section>
   </div>
-  <section>
-    <h3 id="c-head">Comments</h3>
-    <div class="row"><input id="cin" placeholder="Add a comment"><button class="btn" id="cbtn">Post comment</button></div>
-    <div id="clist"></div>
-  </section>
+
 </main>
 
 <main id="gamesview" class="view">
@@ -168,6 +178,7 @@ body.hb::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5
     <div class="email" id="p-email"></div>
     <div class="right"><button class="subs" id="p-subs" type="button">0 subscribers</button><button class="btn" id="open-settings">Settings</button><button class="btn" id="sub-btn">Subscribe</button></div>
   </div>
+  <div class="row" id="gift-row" hidden><input id="gift-n" type="number" min="1" max="50" value="1" style="max-width:90px"><button class="btn" id="gift-btn">Gift chips</button></div>
   <div class="warnbar" id="warn-box" hidden></div>
   <div id="subs-panel"></div>
   <div class="posts-row">
@@ -218,15 +229,26 @@ body.hb::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5
   <div class="row"><button class="btn gray" id="b-out">Log out</button></div>
 </main>
 
+<main id="ets" class="view">
+  <button class="et-back" data-go="home">&larr; Back</button>
+  <div id="et-list"></div>
+</main>
+
 <main id="film" class="view">
   <button class="back" data-go="home">&larr; Back</button>
   <h2>Film a video</h2>
   <video id="cam" muted playsinline autoplay></video>
+  <img id="prev-img" hidden alt="" style="max-width:100%;border-radius:10px">
   <div class="row"><button class="btn" id="rec">Start filming</button></div>
   <div class="row" id="postbox" hidden><input id="vtitle" placeholder="Video title" maxlength="80"><button class="btn" id="post">Post video</button></div>
   <div class="m" id="fmsg"></div>
 </main>
 
+<div id="csheet" hidden>
+  <div class="cs-head"><b id="c-head">Comments</b><button class="mini" id="c-close">Close</button></div>
+  <div id="clist"></div>
+  <div class="row"><input id="cin" placeholder="Add a comment" maxlength="300"><button class="btn" id="cbtn">Post</button></div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -236,8 +258,8 @@ body.hb::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5
 function localClient(){
   const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
   const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-  const T=J("l_db",{profiles:[],videos:[],comments:[],subs:[],history:[],likes:[],warnings:[],bans:[]}),users=J("l_users",[]),urls={};
-  let seq=J("l_seq",1);T.likes=T.likes||[];T.warnings=T.warnings||[];T.bans=T.bans||[];
+  const T=J("l_db",{profiles:[],videos:[],comments:[],subs:[],history:[],likes:[],warnings:[],bans:[],gifts:[]}),users=J("l_users",[]),urls={};
+  let seq=J("l_seq",1);T.likes=T.likes||[];T.warnings=T.warnings||[];T.bans=T.bans||[];T.gifts=T.gifts||[];
   const idb=new Promise((res,rej)=>{const r=indexedDB.open("lfiles",1);r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"path"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
   const tx=async(m,fn)=>{const d=await idb;return new Promise((res,rej)=>{const t=d.transaction("f",m),r=fn(t.objectStore("f"));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})};
   /* copy saved videos into memory so replays play smoothly instead of streaming from disk */
@@ -300,8 +322,8 @@ function localClient(){
 function firebaseClient(cfg){
   firebase.initializeApp(cfg);
   const auth=firebase.auth(),db=firebase.database();
-  const P={profiles:r=>"profiles/"+r.id,videos:r=>"videos/"+r.id,comments:r=>"comments/"+r.id,subs:r=>"subs/"+r.subscriber+"_"+r.creator,likes:r=>"likes/"+r.user_id+"_"+r.video_id,history:r=>"history/"+r.user_id+"/"+r.video_id,warnings:r=>"warnings/"+r.user_id+"/"+r.id,bans:r=>"bans/"+r.user_id};
-  const KEYS={profiles:["id"],videos:["id"],comments:["id"],subs:["subscriber","creator"],likes:["user_id","video_id"],history:["user_id","video_id"],warnings:["user_id","id"],bans:["user_id"]};
+  const P={profiles:r=>"profiles/"+r.id,videos:r=>"videos/"+r.id,comments:r=>"comments/"+r.id,subs:r=>"subs/"+r.subscriber+"_"+r.creator,likes:r=>"likes/"+r.user_id+"_"+r.video_id,history:r=>"history/"+r.user_id+"/"+r.video_id,warnings:r=>"warnings/"+r.user_id+"/"+r.id,bans:r=>"bans/"+r.user_id,gifts:r=>"gifts/"+r.to_uid+"/"+r.id};
+  const KEYS={profiles:["id"],videos:["id"],comments:["id"],subs:["subscriber","creator"],likes:["user_id","video_id"],history:["user_id","video_id"],warnings:["user_id","id"],bans:["user_id"],gifts:["to_uid","id"]};
   const newId=()=>Date.now()*1000+Math.floor(Math.random()*1000);
   const K=p=>p.replace(/[^A-Za-z0-9]/g,"_");
   const MSG={"auth/email-already-in-use":"An account with that email already exists. Try logging in.","auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong email or password.","auth/user-not-found":"Wrong email or password.","auth/invalid-email":"Enter a valid email address.","auth/weak-password":"Password must be at least 6 characters.","auth/operation-not-allowed":"Email sign-in is not turned on in Firebase yet.","auth/too-many-requests":"Too many tries. Wait a minute and try again.","auth/network-request-failed":"No internet connection."};
@@ -310,6 +332,7 @@ function firebaseClient(cfg){
   async function readRows(t,f){
     const q=k=>(f.find(x=>x[0]==k)||[])[1];let snap;
     if(t=="history")snap=await db.ref("history/"+q("user_id")).get();
+    else if(t=="gifts"&&q("to_uid")!=null)snap=await db.ref("gifts/"+q("to_uid")).get();
     else if(t=="warnings"&&q("user_id")!=null)snap=await db.ref("warnings/"+q("user_id")).get();
     else if(t=="bans"&&q("user_id")!=null){snap=await db.ref("bans/"+q("user_id")).get();const v=snap.val();return v?[v]:[]}
     else if(t=="comments"&&q("video_id")!=null)snap=await db.ref("comments").orderByChild("video_id").equalTo(Number(q("video_id"))).get();
@@ -324,7 +347,7 @@ function firebaseClient(cfg){
       try{
         if(o.op=="insert"){
           const x={...o.row};
-          if(t=="videos"||t=="comments"||t=="warnings")x.id=x.id||newId();
+          if(t=="videos"||t=="comments"||t=="warnings"||t=="gifts")x.id=x.id||newId();
           x.created_at=x.created_at||new Date().toISOString();
           if(t=="videos")x.views=0;
           if(t=="profiles"){x.pic=x.pic||"";x.chips=x.chips||0}
@@ -407,7 +430,7 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const fire=q=>q.then(r=>{if(r&&r.error)console.error(r.error)});
 sb=configured?(window.firebase?firebaseClient(FIREBASE_CONFIG):null):localClient();
-let me=null,profiles=[],videos=[],subs=[],likes=[],feed="all",hist=[],warns=[],ban=null,isAdmin=false,allWarns=[],allBans=[],safetyLoaded=false,locked=0,lastStrike=0,viol=0,lastEarn=0,cur=null,pid=null,stream=null,mr=null,chunks=[],blobData=null,ePic="",mode="signup",busy=false;
+let me=null,profiles=[],videos=[],subs=[],likes=[],feed="all",hist=[],uploadMode=false,postKind="video",warns=[],ban=null,isAdmin=false,allWarns=[],allBans=[],safetyLoaded=false,locked=0,lastStrike=0,viol=0,lastEarn=0,cur=null,pid=null,stream=null,mr=null,chunks=[],blobData=null,ePic="",mode="signup",busy=false;
 let camOn=store("camOn",false),timer=null,gkey=null,tt;
 
 const pby=id=>profiles.find(p=>p.id==id);
@@ -419,7 +442,7 @@ const urlCache={};
 async function playUrl(v){if(urlCache[v.path])return urlCache[v.path];const st=sb.storage.from("videos");const u=st.resolve?await st.resolve(v.path):v.url;urlCache[v.path]=u;return u}
 function lazyPlay(el){
   const v=videos.find(x=>x.id==el.dataset.lazy);if(!v)return;el.style.opacity=.6;toast("Loading video...");
-  playUrl(v).then(u=>{const d=document.createElement("video");d.controls=true;d.playsInline=true;d.src=u;el.replaceWith(d);d.play().catch(()=>{})}).catch(()=>{el.style.opacity=1;toast("Could not load the video.")});
+  playUrl(v).then(u=>{const d=document.createElement(v.kind=="image"?"img":"video");if(v.kind=="image"){d.style.cssText="width:100%;border-radius:10px";d.src=u;el.replaceWith(d)}else{d.controls=true;d.playsInline=true;d.src=u;el.replaceWith(d);d.play().catch(()=>{})}}).catch(()=>{el.style.opacity=1;toast("Could not load the video.")});
 }
 function makePoster(blob){return new Promise(res=>{
   const v=document.createElement("video"),u=URL.createObjectURL(blob);v.muted=true;v.playsInline=true;v.preload="auto";
@@ -444,7 +467,7 @@ async function loadAll(){
   const bad=p.error||v.error||s.error;
   if(bad){toast("Could not load data: "+bad.message);return}
   profiles=p.data;subs=s.data;likes=(l&&l.data)||[];hist=(h.data||[]).map(x=>x.video_id);
-  videos=v.data.map(x=>({id:x.id,uid:x.user_id,title:x.title,path:x.path,url:vurl(x.path),poster:x.poster||"",views:x.views,created:new Date(x.created_at).getTime()}));
+  videos=v.data.map(x=>({id:x.id,uid:x.user_id,title:x.title,path:x.path,url:vurl(x.path),poster:x.poster||"",kind:x.kind||"video",views:x.views,created:new Date(x.created_at).getTime()}));
   const m=pby(me.id);if(m){m.email=me.email;me=m;$("chipn").textContent=me.chips;setAv($("open-profile"),me)}
   await loadSafety();
 }
@@ -467,7 +490,11 @@ function go(id,skip){
   if(id=="gamesview")$("slot-games").appendChild($("games"));
   if(id!="film"&&stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   $("pop").hidden=true;
-  if(me){if(id=="admin")renderAdmin();if(id=="profile")renderProfile();if(id=="settings")renderSettings();if(id=="edit")renderEdit();
+  if(id!="ets")document.querySelectorAll("#et-list video").forEach(v=>v.pause());
+  if(id!="watch"&&id!="ets")$("csheet").hidden=true;
+  if(id!="film"){uploadMode=false;$("rec").hidden=false;$("cam").hidden=false;$("prev-img").hidden=true}
+  if(me&&(id=="watch"||id=="gamesview"))paintLocks();
+  if(me){if(id=="ets")renderEts();if(id=="admin")renderAdmin();if(id=="profile")renderProfile();if(id=="settings")renderSettings();if(id=="edit")renderEdit();
     if(!skip&&(id=="home"||id=="profile"))refresh()}
   scrollTo(0,0);
 }
@@ -519,7 +546,7 @@ function paintActs(){
     b.textContent=subs.some(x=>x.subscriber==me.id&&x.creator==u)?"Subscribed":"Subscribe"});
 }
 async function toggleLike(id){
-  if(!allow("likes",15,60000))return;
+  if(!allow("likes",30,60000))return;
   const on=likes.some(l=>l.user_id==me.id&&l.video_id==id);
   const r=on?await sb.from("likes").delete().eq("user_id",me.id).eq("video_id",id):await sb.from("likes").insert({user_id:me.id,video_id:Number(id)});
   if(r.error){toast("Could not like: "+r.error.message);return}
@@ -537,25 +564,25 @@ function renderHome(){
 }
 async function openVideo(id){
   cur=videos.find(v=>v.id==id);if(!cur)return;
-  const u=pby(cur.uid),p=$("player");p.removeAttribute("src");p.load();
+  const u=pby(cur.uid),p=$("player"),isImg=cur.kind=="image";p.removeAttribute("src");p.load();p.hidden=isImg;$("pimg").hidden=!isImg;$("pimg").removeAttribute("src");
   cur.views++;fire(sb.rpc("increment_views",{vid:cur.id}));
   hist=[cur.id,...hist.filter(x=>x!=cur.id)].slice(0,8);
   fire(sb.from("history").upsert({user_id:me.id,video_id:cur.id,watched_at:new Date().toISOString()}));
   $("w-title").textContent=cur.title;
   $("w-meta").innerHTML=`<button class="back" data-prof="${cur.uid}">${av(u,28)}${esc(uname(u))}</button> ${nviews(cur.views)}`;
   cur.comments=[];renderComments();renderActions();go("watch",true);
-  playUrl(cur).then(u2=>{if(cur&&cur.id==id){p.src=u2;p.play().catch(()=>{})}}).catch(()=>toast("Could not load the video."));
+  playUrl(cur).then(u2=>{if(cur&&cur.id==id){if(isImg)$("pimg").src=u2;else{p.src=u2;p.play().catch(()=>{})}}}).catch(()=>toast("Could not load the video."));
   const c=await sb.from("comments").select("*").eq("video_id",id).order("created_at",{ascending:false});
   if(c.data&&cur&&cur.id==id){cur.comments=c.data;renderComments()}
 }
-function renderActions(){$("like-btn").dataset.like=cur.id;$("wsub-btn").dataset.sub=cur.uid;paintActs()}
+function renderActions(){$("cm-btn").dataset.comments=cur.id;$("like-btn").dataset.like=cur.id;$("wsub-btn").dataset.sub=cur.uid;paintActs()}
 function renderComments(){
-  $("c-head").textContent="Comments ("+cur.comments.length+")";
+  $("c-head").textContent="Comments ("+cur.comments.length+")";$("cm-btn").textContent="Comments ("+cur.comments.length+")";
   $("clist").innerHTML=cur.comments.length?cur.comments.map(c=>`<div class="cm">${av(pby(c.user_id),24)}<b>${esc(uname(pby(c.user_id)))}</b><div>${esc(c.text)}</div>${isAdmin?`<button class="mini" data-ad="delcom:${c.id}">Delete (admin)</button>`:""}</div>`).join(""):'<p class="m">No comments yet. Be the first.</p>';
 }
 $("cbtn").onclick=async()=>{
   const t=$("cin").value.trim();if(!t)return;
-  if(!allow("comments",5,60000))return;
+  if(!allow("comments",10,60000))return;
   const r=await sb.from("comments").insert({video_id:cur.id,user_id:me.id,text:t}).select().single();
   if(r.error){toast("Could not post comment: "+r.error.message);return}
   $("cin").value="";cur.comments.unshift(r.data);renderComments();
@@ -574,12 +601,12 @@ function renderProfile(){
   $("p-created").textContent="Account created "+new Date(u.created_at).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
   const mine=videos.filter(v=>v.uid==u.id);
   $("posts-panel").innerHTML=mine.length?mine.map(v=>`<div class="pv"><div class="thumb" role="button" tabindex="0" data-lazy="${v.id}" style="${thumbStyle(v)}"><span>&#9654;</span></div><strong>${esc(v.title)}</strong><div class="m">${nviews(v.views)}</div><div class="acts"><button class="mini" data-like="${v.id}">Like</button></div>${own?`<button class="btn del" data-del="${v.id}">Delete video</button>`:""}</div>`).join(""):'<div class="m">No videos posted yet.</div>';
-  paintActs();renderWarns(own);$("hist-sec").hidden=!own;
+  paintActs();renderWarns(own);$("gift-row").hidden=own;$("hist-sec").hidden=!own;
   const h=hist.map(id=>videos.find(v=>v.id==id)).filter(Boolean);
   $("hist").innerHTML=h.length?h.map(v=>`<div class="hist" role="button" tabindex="0" data-id="${v.id}"><div class="thumb" style="${thumbStyle(v)}"></div><div><strong>${esc(v.title)}</strong><span>${esc(uname(pby(v.uid)))}</span><span>${nviews(v.views)}</span></div></div>`).join(""):'<p class="m">Videos you watch will show up here.</p>';
 }
 async function toggleSub(uid){
-  if(!allow("subs",10,60000))return;
+  if(!allow("subs",20,60000))return;
   const on=subs.some(x=>x.subscriber==me.id&&x.creator==uid);
   const r=on?await sb.from("subs").delete().eq("subscriber",me.id).eq("creator",uid):await sb.from("subs").insert({subscriber:me.id,creator:uid});
   if(r.error){toast(r.error.message);return}
@@ -661,11 +688,11 @@ function zombie(){
 
 function build(){
   let L=[{x:110,w:100}],c={x:0,w:100,d:2.6},n=0;
-  $("ginfo").textContent="Tap (or press space) to drop the block. Stack 5 floors to earn 1 chip.";
+  $("ginfo").textContent="Tap (or press space) to drop the block. Every 5 floors earns chips, and the reward grows: 1 chip, then 2, then 3, and so on.";
   const drop=()=>{
     const t=L[L.length-1],l=Math.max(c.x,t.x),r=Math.min(c.x+c.w,t.x+t.w);
     if(r-l<=2){L=[{x:110,w:100}];c={x:0,w:100,d:2.6};n=0;toast("The tower fell. Build again.");return}
-    L.push({x:l,w:r-l});c={x:0,w:r-l,d:c.d*1.04};if(++n%5==0)earn(1,"tower built");
+    L.push({x:l,w:r-l});c={x:0,w:r-l,d:c.d*1.04};if(++n%5==0)earn(n/5,"tower built");
   };
   cv.onpointerdown=drop;
   gkey=e=>{if(e.code=="Space"){e.preventDefault();drop()}};document.addEventListener("keydown",gkey);
@@ -747,20 +774,121 @@ function flap(){
   },16);
 }
 function dodge(){
-  let x=160,r=[],t=0;
+  let x=160,r=[],t=0,got={};
   cv.onpointermove=cv.onpointerdown=e=>{x=Math.max(14,Math.min(306,pos(e)[0]))};
   gkey=e=>{const d={ArrowLeft:-26,ArrowRight:26}[e.key];if(d){e.preventDefault();x=Math.max(14,Math.min(306,x+d))}};document.addEventListener("keydown",gkey);
-  $("ginfo").textContent="Move your ship to dodge the rocks. Survive 15 seconds for 1 chip. It gets faster.";
+  $("ginfo").textContent="Dodge the rocks. Survive 15 seconds for 1 chip, 30 seconds for 5, 50 seconds for 20, and 1 minute for 40. It gets faster.";
   timer=setInterval(()=>{
     t++;if(t%Math.max(8,34-Math.floor(t/100))==0)r.push({x:12+Math.random()*296,y:-20,s:10+Math.random()*12,v:2.4+Math.min(4,t/500)});
     r.forEach(o=>o.y+=o.v);r=r.filter(o=>o.y<350);
-    if(r.some(o=>Math.hypot(o.x-x,o.y-296)<o.s+9)){t=0;r=[];toast("Crash! Starting over.");return}
-    if(t&&t%900==0)earn(1,"survived 15 seconds");
+    if(r.some(o=>Math.hypot(o.x-x,o.y-296)<o.s+9)){t=0;r=[];got={};toast("Crash! Starting over.");return}
+    {const sec=t*16/1000;[[15,1],[30,5],[50,20],[60,40]].forEach(([q,n])=>{if(sec>=q&&!got[q]){got[q]=1;earn(n,"survived "+q+" seconds")}})}
     g.fillStyle="#020617";g.fillRect(0,0,W,W);g.fillStyle="#94a3b8";
     r.forEach(o=>{g.beginPath();g.arc(o.x,o.y,o.s,0,6.3);g.fill()});
     g.fillStyle="#38bdf8";g.beginPath();g.moveTo(x,284);g.lineTo(x-12,306);g.lineTo(x+12,306);g.fill();txt("Time "+Math.floor(t*16/1000)+"s",6,16,14);
   },16);
 }
+
+/* ---------- Comments sheet ---------- */
+async function openComments(id){
+  const v=videos.find(x=>x.id==id);if(!v)return;
+  cur=v;cur.comments=cur.comments||[];renderComments();$("csheet").hidden=false;
+  const c=await sb.from("comments").select("*").eq("video_id",id).order("created_at",{ascending:false});
+  if(c.data&&cur&&cur.id==v.id){cur.comments=c.data;renderComments()}
+}
+$("c-close").onclick=()=>{$("csheet").hidden=true};
+
+/* ---------- ETs: scrolling feed ---------- */
+let etObs=null;
+function renderEts(){
+  if(etObs)etObs.disconnect();
+  $("et-list").innerHTML=videos.length?videos.map(v=>`<section class="et" data-et="${v.id}" style="${thumbStyle(v)}"><div class="et-media"></div>
+    <div class="et-info"><b>${esc(v.title)}</b><span>${av(pby(v.uid),22)}${esc(uname(pby(v.uid)))}</span></div>
+    <div class="et-side"><button class="et-b" data-like="${v.id}">Like</button><button class="et-b" data-comments="${v.id}">Comments</button><button class="et-b" data-sub="${v.uid}">Subscribe</button></div></section>`).join(""):
+    '<div class="et"><div class="et-info" style="left:20px">No ETs yet. Post a video or a picture first.</div></div>';
+  paintActs();
+  etObs=new IntersectionObserver(es=>es.forEach(en=>{
+    const el=en.target,v=videos.find(x=>x.id==el.dataset.et),vd=el.querySelector("video");
+    if(en.isIntersecting&&en.intersectionRatio>=.6){if(v)viewEt(v,el)}else if(vd)vd.pause();
+  }),{root:$("ets"),threshold:[0,.6]});
+  $("et-list").querySelectorAll(".et[data-et]").forEach(el=>etObs.observe(el));
+}
+async function viewEt(v,el){
+  const m=el.querySelector(".et-media");
+  if(m.dataset.ready){const vd=m.querySelector("video");if(vd)vd.play().catch(()=>{});return}
+  m.dataset.ready=1;
+  try{
+    const u=await playUrl(v);
+    if(v.kind=="image")m.innerHTML=`<img src="${u}" alt="">`;
+    else{m.innerHTML=`<video src="${u}" playsinline loop></video>`;const vd=m.querySelector("video");vd.onclick=()=>vd.paused?vd.play():vd.pause();vd.play().catch(()=>{})}
+    v.views++;fire(sb.rpc("increment_views",{vid:v.id}));
+  }catch(e){m.dataset.ready="";toast("Could not load that one.")}
+}
+
+/* ---------- Gifting chips ---------- */
+$("gift-btn").onclick=async()=>{
+  const n=Math.floor(Number($("gift-n").value));
+  if(!(n>=1&&n<=50)){toast("Gift between 1 and 50 chips.");return}
+  if(n>me.chips){toast("You only have "+me.chips+" chips.");return}
+  if(pid==me.id||!allow("gift",5,60000))return;
+  const r=await sb.from("gifts").insert({to_uid:pid,from:me.id,from_name:me.name,amount:n});
+  if(r.error){toast("Could not send: "+r.error.message);return}
+  setChips(me.chips-n);toast("Sent "+n+" chip"+(n>1?"s":"")+" to "+uname(pby(pid))+".");
+};
+async function claimGifts(){
+  if(ban)return;
+  const g=await sb.from("gifts").select("*").eq("to_uid",me.id);
+  for(const x of (g.data||[])){
+    const d=await sb.from("gifts").delete().eq("to_uid",me.id).eq("id",x.id);
+    if(!d.error){setChips(me.chips+(Number(x.amount)||0));toast((x.from_name||"Someone")+" gifted you "+x.amount+" chips!")}
+  }
+}
+
+/* ---------- Unlockable games ---------- */
+const LOCKED=["build","dodge"];
+function paintLocks(){
+  document.querySelectorAll("[data-lock]").forEach(sp=>{const u=me&&me.unlocks&&me.unlocks[sp.dataset.lock];
+    sp.textContent=u?"Unlocked":"\uD83D\uDD12 50 chips to unlock";sp.classList.toggle("open",!!u)});
+}
+async function tryGame(k,full,btn){
+  if(LOCKED.includes(k)&&!(me.unlocks&&me.unlocks[k])){
+    if(me.chips<50){toast("This game costs 50 chips to unlock. You have "+me.chips+".");return}
+    if(!armed(btn))return;
+    const u={...(me.unlocks||{}),[k]:true};
+    const r=await sb.from("profiles").update({unlocks:u}).eq("id",me.id);
+    if(r.error){toast("Could not unlock: "+r.error.message);return}
+    me.unlocks=u;setChips(me.chips-50);paintLocks();toast("Unlocked! Tap again to play.");return;
+  }
+  startGame(k,full);
+}
+
+/* ---------- Upload a video or picture ---------- */
+function shrinkImage(f){return new Promise((res,rej)=>{
+  const im=new Image(),u=URL.createObjectURL(f);
+  im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");
+    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("Could not read that picture.")),"image/jpeg",.82)};
+  im.onerror=()=>rej(new Error("That file is not a picture I can open."));im.src=u})}
+function imagePoster(blob){return new Promise(res=>{
+  const im=new Image(),u=URL.createObjectURL(blob);
+  im.onload=()=>{const c=document.createElement("canvas");c.width=320;c.height=180;const x=c.getContext("2d"),r=Math.max(320/im.width,180/im.height),w=im.width*r,h=im.height*r;
+    x.drawImage(im,(320-w)/2,(180-h)/2,w,h);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.7))};
+  im.onerror=()=>res("");im.src=u})}
+$("upl").onclick=()=>{$("pop").hidden=true;$("upfile").click()};
+$("upfile").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(me.chips<3){toast("You need 3 chips to post. Earn them with the mini games.");return}
+  const isImg=f.type.startsWith("image/");
+  if(!isImg&&!f.type.startsWith("video/")){toast("Choose a video or a picture.");return}
+  if(!isImg&&LIM.max&&f.size>LIM.max){toast("That video is too big (limit about "+Math.round(LIM.max/1e6)+" MB).");return}
+  try{
+    const blob=isImg?await shrinkImage(f):f;
+    go("film",true);uploadMode=true;postKind=isImg?"image":"video";blobData=blob;
+    const cam=$("cam"),im=$("prev-img");$("rec").hidden=true;$("postbox").hidden=false;$("fmsg").textContent="Preview. Posting costs 3 chips.";
+    if(isImg){cam.hidden=true;im.hidden=false;im.src=URL.createObjectURL(blob)}
+    else{im.hidden=true;cam.hidden=false;cam.srcObject=null;cam.muted=false;cam.controls=true;cam.src=URL.createObjectURL(blob)}
+  }catch(err){toast(err.message)}
+};
 
 /* ---------- Settings ---------- */
 function renderSettings(){
@@ -783,7 +911,7 @@ $("film-btn").onclick=()=>$("pop").hidden=!$("pop").hidden;
 $("enter").onclick=async()=>{
   if(!camOn){toast("Enable your camera in Settings first.");return}
   if(me.chips<3){toast("You need 3 chips. Earn them with the mini games.");return}
-  setChips(me.chips-3);go("film",true);$("postbox").hidden=true;$("rec").textContent="Start filming";
+  setChips(me.chips-3);go("film",true);uploadMode=false;postKind="video";$("rec").hidden=false;$("cam").hidden=false;$("prev-img").hidden=true;$("postbox").hidden=true;$("rec").textContent="Start filming";
   const c=$("cam");c.controls=false;c.muted=true;c.removeAttribute("src");
   try{
     stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:LIM.w},height:{ideal:LIM.h},frameRate:{ideal:30}},audio:true});
@@ -803,23 +931,31 @@ $("rec").onclick=()=>{
 $("post").onclick=async()=>{
   if(!blobData)return;
   if(!allow("posts",3,600000))return;
+  if(uploadMode&&me.chips<3){toast("You need 3 chips to post. Earn them with the mini games.");return}
   const btn=$("post");
   if(LIM.max&&blobData.size>LIM.max){toast("That video is too big to share. Film a shorter one.");return}
-  btn.disabled=true;toast("Uploading video...");window.uploadProgress=(d,t)=>toast("Uploading video... "+Math.round(d/t*100)+"%");const poster=await makePoster(blobData);
-  const type=(blobData.type||"video/webm").split(";")[0],path=`${me.id}/${Date.now()}.${type.includes("mp4")?"mp4":"webm"}`;
+  btn.disabled=true;toast("Uploading video...");window.uploadProgress=(d,t)=>toast("Uploading video... "+Math.round(d/t*100)+"%");const poster=postKind=="image"?await imagePoster(blobData):await makePoster(blobData);
+  const type=(blobData.type||"video/webm").split(";")[0],path=`${me.id}/${Date.now()}.${(type.split("/")[1]||"bin").replace(/[^a-z0-9]/gi,"")}`;
   const up=await sb.storage.from("videos").upload(path,blobData,{contentType:type});
   if(up.error){btn.disabled=false;toast("Upload failed: "+up.error.message);return}
-  const title=$("vtitle").value.trim()||"Video "+(videos.filter(v=>v.uid==me.id).length+1);
-  const ins=await sb.from("videos").insert({user_id:me.id,title,path,poster}).select().single();
+  const title=$("vtitle").value.trim()||(postKind=="image"?"Photo ":"Video ")+(videos.filter(v=>v.uid==me.id).length+1);
+  const ins=await sb.from("videos").insert({user_id:me.id,title,path,poster,kind:postKind}).select().single();
   btn.disabled=false;
   if(ins.error){toast("Could not post: "+ins.error.message);return}
+  if(uploadMode){setChips(me.chips-3);uploadMode=false}
   blobData=null;$("vtitle").value="";await loadAll();renderHome();go("home",true);toast("Video posted. Everyone can see it.");
 };
 
 /* ---------- Safety: warnings, bans, anti-spam, admin ---------- */
+const flags=[];
+function flag(reason){
+  const n=Date.now();flags.push(n);while(flags.length&&n-flags[0]>300000)flags.shift();
+  locked=n+4000;
+  if(flags.length>=4){flags.length=0;strike(reason)}else toast("Easy there! Please click a bit slower.");
+}
 function allow(key,max,ms){
   const n=Date.now(),a=((allow.h=allow.h||{})[key]||[]).filter(t=>n-t<ms);
-  if(a.length>=max){allow.h[key]=a;toast("Slow down a little.");if(++viol>=3){viol=0;strike("Spamming ("+key+")")}return false}
+  if(a.length>=max){allow.h[key]=a;toast("Slow down a little.");if(key!="chips")flag("Spamming ("+key+")");return false}
   a.push(n);allow.h[key]=a;return true;
 }
 async function loadSafety(){
@@ -829,6 +965,7 @@ async function loadSafety(){
   if(isAdmin){const [aw,ab]=await Promise.all([sb.from("warnings").select("*"),sb.from("bans").select("*")]);allWarns=aw.data||[];allBans=ab.data||[]}
   if(!first&&warns.length>prev&&!ban)toast("You received a warning: "+warns[warns.length-1].reason);
   safetyLoaded=true;
+  await claimGifts();
 }
 function renderWarns(own){
   const n=warns.length,last=n?warns[n-1].reason:"";
@@ -840,7 +977,7 @@ function renderWarns(own){
 function showBanned(){$("chips").hidden=true;$("ban-reason").textContent=(ban&&ban.reason)||"Breaking the rules";go("banned",true)}
 async function strike(reason){
   if(!configured||!me||ban||isAdmin)return;
-  const now=Date.now();if(now-lastStrike<60000)return;lastStrike=now;locked=now+20000;
+  const now=Date.now();if(now-lastStrike<60000)return;lastStrike=now;locked=now+8000;
   const r=await sb.from("warnings").insert({user_id:me.id,id:String(warns.length+1),reason,by:"auto"});
   if(r.error){console.error(r.error);toast("Please slow down.");return}
   warns=[...warns,r.data[0]];
@@ -853,19 +990,18 @@ async function strike(reason){
 const clicks=[];
 function checkClicks(){
   const c=clicks,n=c.length;
-  if(n>=12&&c[n-1]-c[n-12]<1000){clicks.length=0;strike("Clicking too fast (auto clicker)");return}
-  if(n>=11){const iv=[];for(let i=n-10;i<n;i++)iv.push(c[i]-c[i-1]);
-    const mean=iv.reduce((a,b)=>a+b)/10;
-    if(mean<500&&Math.max(...iv)-Math.min(...iv)<12){clicks.length=0;strike("Robotic click pattern (auto clicker)")}}
+  if(n>=20&&c[n-1]-c[n-20]<1000){clicks.length=0;flag("Clicking too fast (auto clicker)");return}
+  if(n>=20){const iv=[];for(let i=n-19;i<n;i++)iv.push(c[i]-c[i-1]);
+    const mean=iv.reduce((x,y)=>x+y)/19;
+    if(mean<250&&Math.max(...iv)-Math.min(...iv)<8){clicks.length=0;flag("Robotic click pattern (auto clicker)")}}
 }
 document.addEventListener("click",e=>{
   if(!me||e.target.closest("#logout,#b-out"))return;
   if(!e.isTrusted&&e.target.closest("[data-like],[data-sub],[data-game],[data-feed],#cbtn,#film-btn")){
-    e.stopImmediatePropagation();e.preventDefault();strike("Scripted clicking detected");return}
-  if(Date.now()<locked){e.stopImmediatePropagation();e.preventDefault();toast("Please wait a moment before clicking again.");return}
-  clicks.push(performance.now());if(clicks.length>20)clicks.shift();checkClicks();
+    e.stopImmediatePropagation();e.preventDefault();flag("Scripted clicking detected");return}
+  if(Date.now()<locked){e.stopImmediatePropagation();e.preventDefault();toast("Please wait a few seconds before clicking again.");return}
+  clicks.push(performance.now());if(clicks.length>25)clicks.shift();checkClicks();
 },true);
-document.addEventListener("pointerdown",e=>{if(me&&e.target.id=="cv"){clicks.push(performance.now());if(clicks.length>20)clicks.shift();checkClicks()}},true);
 
 function armed(btn){
   if(btn.dataset.armed)return true;
@@ -911,7 +1047,7 @@ $("b-out").onclick=()=>signOut();
 /* ---------- Wiring and start ---------- */
 document.addEventListener("click",e=>{
   const t=e.target,a=t.closest("[data-id]"),b=t.closest("[data-go]"),m=t.closest("[data-game]"),p=t.closest("[data-prof]"),d=t.closest("[data-del]");
-  if(t.closest("[data-ad]")){adAct(t.closest("[data-ad]").dataset.ad,t.closest("[data-ad]"))}else if(t.closest("[data-lazy]")){lazyPlay(t.closest("[data-lazy]"))}else if(t.closest("[data-like]")){toggleLike(t.closest("[data-like]").dataset.like)}else if(t.closest("[data-sub]")){toggleSub(t.closest("[data-sub]").dataset.sub)}else if(t.closest("[data-feed]")){feed=t.closest("[data-feed]").dataset.feed;renderHome()}else if(d)delVideo(d.dataset.del,d);else if(p)showProfile(p.dataset.prof);else if(a)openVideo(a.dataset.id);else if(b)go(b.dataset.go);else if(m)startGame(m.dataset.game,m.dataset.full);
+  if(t.closest("[data-comments]")){openComments(t.closest("[data-comments]").dataset.comments)}else if(t.closest("[data-ad]")){adAct(t.closest("[data-ad]").dataset.ad,t.closest("[data-ad]"))}else if(t.closest("[data-lazy]")){lazyPlay(t.closest("[data-lazy]"))}else if(t.closest("[data-like]")){toggleLike(t.closest("[data-like]").dataset.like)}else if(t.closest("[data-sub]")){toggleSub(t.closest("[data-sub]").dataset.sub)}else if(t.closest("[data-feed]")){feed=t.closest("[data-feed]").dataset.feed;renderHome()}else if(d)delVideo(d.dataset.del,d);else if(p)showProfile(p.dataset.prof);else if(a)openVideo(a.dataset.id);else if(b)go(b.dataset.go);else if(m)tryGame(m.dataset.game,m.dataset.full,m);
 });
 document.addEventListener("keydown",e=>{
   const a=e.target.closest&&e.target.closest("[data-id],[data-prof],[data-lazy]");
