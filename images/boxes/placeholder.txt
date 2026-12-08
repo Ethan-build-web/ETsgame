@@ -1,1 +1,188 @@
+BOX PHOTOS (put in images/boxes/)
+topps-series-1-baseball-blaster.jpg   <- Topps Series 1 Baseball Blaster
+topps-series-1-baseball-hobby-box.jpg   <- Topps Series 1 Baseball Hobby Box
+topps-series-2-baseball-blaster.jpg   <- Topps Series 2 Baseball Blaster
+topps-series-2-baseball-hobby-box.jpg   <- Topps Series 2 Baseball Hobby Box
+topps-update-baseball-blaster.jpg   <- Topps Update Baseball Blaster
+topps-update-baseball-hobby-box.jpg   <- Topps Update Baseball Hobby Box
+topps-chrome-baseball-blaster.jpg   <- Topps Chrome Baseball Blaster
+topps-chrome-baseball-hobby-box.jpg   <- Topps Chrome Baseball Hobby Box
+topps-chrome-baseball-breaker-s-delight.jpg   <- Topps Chrome Baseball Breaker's Delight
+topps-heritage-baseball-blaster.jpg   <- Topps Heritage Baseball Blaster
+topps-heritage-baseball-hobby-box.jpg   <- Topps Heritage Baseball Hobby Box
+stadium-club-baseball-blaster.jpg   <- Stadium Club Baseball Blaster
+stadium-club-baseball-hobby-box.jpg   <- Stadium Club Baseball Hobby Box
+stadium-club-baseball-breaker-s-delight.jpg   <- Stadium Club Baseball Breaker's Delight
+bowman-baseball-blaster.jpg   <- Bowman Baseball Blaster
+bowman-baseball-hobby-box.jpg   <- Bowman Baseball Hobby Box
+bowman-chrome-baseball-blaster.jpg   <- Bowman Chrome Baseball Blaster
+bowman-chrome-baseball-hobby-box.jpg   <- Bowman Chrome Baseball Hobby Box
+bowman-chrome-baseball-breaker-s-delight.jpg   <- Bowman Chrome Baseball Breaker's Delight
+allen-ginter-baseball-blaster.jpg   <- Allen & Ginter Baseball Blaster
+allen-ginter-baseball-hobby-box.jpg   <- Allen & Ginter Baseball Hobby Box
+gypsy-queen-baseball-blaster.jpg   <- Gypsy Queen Baseball Blaster
+gypsy-queen-baseball-hobby-box.jpg   <- Gypsy Queen Baseball Hobby Box
+topps-finest-baseball-hobby-box.jpg   <- Topps Finest Baseball Hobby Box
+topps-finest-baseball-breaker-s-delight.jpg   <- Topps Finest Baseball Breaker's Delight
+topps-tier-one-baseball-hobby-box.jpg   <- Topps Tier One Baseball Hobby Box
+topps-tier-one-baseball-breaker-s-delight.jpg   <- Topps Tier One Baseball Breaker's Delight
+bowman-draft-baseball-blaster.jpg   <- Bowman Draft Baseball Blaster
+bowman-draft-baseball-hobby-box.jpg   <- Bowman Draft Baseball Hobby Box
+bowman-draft-baseball-breaker-s-delight.jpg   <- Bowman Draft Baseball Breaker's Delight
+panini-prizm-football-blaster.jpg   <- Panini Prizm Football Blaster
+panini-prizm-football-hobby-box.jpg   <- Panini Prizm Football Hobby Box
+panini-prizm-football-breaker-s-delight.jpg   <- Panini Prizm Football Breaker's Delight
+donruss-football-blaster.jpg   <- Donruss Football Blaster
+donruss-football-hobby-box.jpg   <- Donruss Football Hobby Box
+donruss-optic-football-blaster.jpg   <- Donruss Optic Football Blaster
+donruss-optic-football-hobby-box.jpg   <- Donruss Optic Football Hobby Box
+donruss-optic-football-breaker-s-delight.jpg   <- Donruss Optic Football Breaker's Delight
+panini-select-football-blaster.jpg   <- Panini Select Football Blaster
+panini-select-football-hobby-box.jpg   <- Panini Select Football Hobby Box
+panini-select-football-breaker-s-delight.jpg   <- Panini Select Football Breaker's Delight
+panini-mosaic-football-blaster.jpg   <- Panini Mosaic Football Blaster
+panini-mosaic-football-hobby-box.jpg   <- Panini Mosaic Football Hobby Box
+panini-mosaic-football-breaker-s-delight.jpg   <- Panini Mosaic Football Breaker's Delight
+contenders-football-blaster.jpg   <- Contenders Football Blaster
+contenders-football-hobby-box.jpg   <- Contenders Football Hobby Box
+contenders-football-breaker-s-delight.jpg   <- Contenders Football Breaker's Delight
+score-football-blaster.jpg   <- Score Football Blaster
+score-football-hobby-box.jpg   <- Score Football Hobby Box
+phoenix-football-blaster.jpg   <- Phoenix Football Blaster
+phoenix-football-hobby-box.jpg   <- Phoenix Football Hobby Box
+absolute-football-blaster.jpg   <- Absolute Football Blaster
+absolute-football-hobby-box.jpg   <- Absolute Football Hobby Box
+absolute-football-breaker-s-delight.jpg   <- Absolute Football Breaker's Delight
+origins-football-blaster.jpg   <- Origins Football Blaster
+origins-football-hobby-box.jpg   <- Origins Football Hobby Box
+certified-football-blaster.jpg   <- Certified Football Blaster
+certified-football-hobby-box.jpg   <- Certified Football Hobby Box
+certified-football-breaker-s-delight.jpg   <- Certified Football Breaker's Delight
+prestige-football-blaster.jpg   <- Prestige Football Blaster
+prestige-football-hobby-box.jpg   <- Prestige Football Hobby Box
+illusions-football-hobby-box.jpg   <- Illusions Football Hobby Box
+illusions-football-breaker-s-delight.jpg   <- Illusions Football Breaker's Delight
+spectra-football-hobby-box.jpg   <- Spectra Football Hobby Box
+spectra-football-breaker-s-delight.jpg   <- Spectra Football Breaker's Delight
+obsidian-football-hobby-box.jpg   <- Obsidian Football Hobby Box
+obsidian-football-breaker-s-delight.jpg   <- Obsidian Football Breaker's Delight
+panini-prizm-basketball-blaster.jpg   <- Panini Prizm Basketball Blaster
+panini-prizm-basketball-hobby-box.jpg   <- Panini Prizm Basketball Hobby Box
+panini-prizm-basketball-breaker-s-delight.jpg   <- Panini Prizm Basketball Breaker's Delight
+donruss-basketball-blaster.jpg   <- Donruss Basketball Blaster
+donruss-basketball-hobby-box.jpg   <- Donruss Basketball Hobby Box
+donruss-optic-basketball-blaster.jpg   <- Donruss Optic Basketball Blaster
+donruss-optic-basketball-hobby-box.jpg   <- Donruss Optic Basketball Hobby Box
+donruss-optic-basketball-breaker-s-delight.jpg   <- Donruss Optic Basketball Breaker's Delight
+panini-select-basketball-blaster.jpg   <- Panini Select Basketball Blaster
+panini-select-basketball-hobby-box.jpg   <- Panini Select Basketball Hobby Box
+panini-select-basketball-breaker-s-delight.jpg   <- Panini Select Basketball Breaker's Delight
+panini-mosaic-basketball-blaster.jpg   <- Panini Mosaic Basketball Blaster
+panini-mosaic-basketball-hobby-box.jpg   <- Panini Mosaic Basketball Hobby Box
+panini-mosaic-basketball-breaker-s-delight.jpg   <- Panini Mosaic Basketball Breaker's Delight
+nba-hoops-basketball-blaster.jpg   <- NBA Hoops Basketball Blaster
+nba-hoops-basketball-hobby-box.jpg   <- NBA Hoops Basketball Hobby Box
+court-kings-basketball-hobby-box.jpg   <- Court Kings Basketball Hobby Box
+court-kings-basketball-breaker-s-delight.jpg   <- Court Kings Basketball Breaker's Delight
+topps-chrome-basketball-blaster.jpg   <- Topps Chrome Basketball Blaster
+topps-chrome-basketball-hobby-box.jpg   <- Topps Chrome Basketball Hobby Box
+topps-chrome-basketball-breaker-s-delight.jpg   <- Topps Chrome Basketball Breaker's Delight
+revolution-basketball-hobby-box.jpg   <- Revolution Basketball Hobby Box
+revolution-basketball-breaker-s-delight.jpg   <- Revolution Basketball Breaker's Delight
+flux-basketball-blaster.jpg   <- Flux Basketball Blaster
+flux-basketball-hobby-box.jpg   <- Flux Basketball Hobby Box
+flux-basketball-breaker-s-delight.jpg   <- Flux Basketball Breaker's Delight
+noir-basketball-hobby-box.jpg   <- Noir Basketball Hobby Box
+noir-basketball-breaker-s-delight.jpg   <- Noir Basketball Breaker's Delight
+chronicles-basketball-blaster.jpg   <- Chronicles Basketball Blaster
+chronicles-basketball-hobby-box.jpg   <- Chronicles Basketball Hobby Box
+contenders-basketball-blaster.jpg   <- Contenders Basketball Blaster
+contenders-basketball-hobby-box.jpg   <- Contenders Basketball Hobby Box
+contenders-basketball-breaker-s-delight.jpg   <- Contenders Basketball Breaker's Delight
+origins-basketball-blaster.jpg   <- Origins Basketball Blaster
+origins-basketball-hobby-box.jpg   <- Origins Basketball Hobby Box
+immaculate-basketball-hobby-box.jpg   <- Immaculate Basketball Hobby Box
+immaculate-basketball-breaker-s-delight.jpg   <- Immaculate Basketball Breaker's Delight
 
+PACK PHOTOS (put in images/packs/)
+topps-series-1-baseball.jpg   <- Topps Series 1 Baseball
+topps-series-2-baseball.jpg   <- Topps Series 2 Baseball
+topps-update-baseball.jpg   <- Topps Update Baseball
+topps-chrome-baseball.jpg   <- Topps Chrome Baseball
+topps-heritage-baseball.jpg   <- Topps Heritage Baseball
+stadium-club-baseball.jpg   <- Stadium Club Baseball
+bowman-baseball.jpg   <- Bowman Baseball
+bowman-chrome-baseball.jpg   <- Bowman Chrome Baseball
+allen-ginter-baseball.jpg   <- Allen & Ginter Baseball
+gypsy-queen-baseball.jpg   <- Gypsy Queen Baseball
+topps-finest-baseball.jpg   <- Topps Finest Baseball
+topps-tier-one-baseball.jpg   <- Topps Tier One Baseball
+bowman-draft-baseball.jpg   <- Bowman Draft Baseball
+panini-prizm-football.jpg   <- Panini Prizm Football
+donruss-football.jpg   <- Donruss Football
+donruss-optic-football.jpg   <- Donruss Optic Football
+panini-select-football.jpg   <- Panini Select Football
+panini-mosaic-football.jpg   <- Panini Mosaic Football
+contenders-football.jpg   <- Contenders Football
+score-football.jpg   <- Score Football
+phoenix-football.jpg   <- Phoenix Football
+absolute-football.jpg   <- Absolute Football
+origins-football.jpg   <- Origins Football
+certified-football.jpg   <- Certified Football
+prestige-football.jpg   <- Prestige Football
+illusions-football.jpg   <- Illusions Football
+spectra-football.jpg   <- Spectra Football
+obsidian-football.jpg   <- Obsidian Football
+panini-prizm-basketball.jpg   <- Panini Prizm Basketball
+donruss-basketball.jpg   <- Donruss Basketball
+donruss-optic-basketball.jpg   <- Donruss Optic Basketball
+panini-select-basketball.jpg   <- Panini Select Basketball
+panini-mosaic-basketball.jpg   <- Panini Mosaic Basketball
+nba-hoops-basketball.jpg   <- NBA Hoops Basketball
+court-kings-basketball.jpg   <- Court Kings Basketball
+topps-chrome-basketball.jpg   <- Topps Chrome Basketball
+revolution-basketball.jpg   <- Revolution Basketball
+flux-basketball.jpg   <- Flux Basketball
+noir-basketball.jpg   <- Noir Basketball
+chronicles-basketball.jpg   <- Chronicles Basketball
+contenders-basketball.jpg   <- Contenders Basketball
+origins-basketball.jpg   <- Origins Basketball
+immaculate-basketball.jpg   <- Immaculate Basketball
+
+CARD PHOTOS (put in images/cards/)
+shohei-ohtani.jpg   <- Shohei Ohtani
+aaron-judge.jpg   <- Aaron Judge
+paul-skenes.jpg   <- Paul Skenes
+elly-de-la-cruz.jpg   <- Elly De La Cruz
+bobby-witt-jr.jpg   <- Bobby Witt Jr.
+julio-rodriguez.jpg   <- Julio Rodriguez
+juan-soto.jpg   <- Juan Soto
+gunnar-henderson.jpg   <- Gunnar Henderson
+jackson-holliday.jpg   <- Jackson Holliday
+mookie-betts.jpg   <- Mookie Betts
+corbin-carroll.jpg   <- Corbin Carroll
+ronald-acuna-jr.jpg   <- Ronald Acuna Jr.
+patrick-mahomes.jpg   <- Patrick Mahomes
+caleb-williams.jpg   <- Caleb Williams
+jayden-daniels.jpg   <- Jayden Daniels
+joe-burrow.jpg   <- Joe Burrow
+lamar-jackson.jpg   <- Lamar Jackson
+justin-jefferson.jpg   <- Justin Jefferson
+cj-stroud.jpg   <- CJ Stroud
+josh-allen.jpg   <- Josh Allen
+brock-bowers.jpg   <- Brock Bowers
+marvin-harrison-jr.jpg   <- Marvin Harrison Jr.
+bo-nix.jpg   <- Bo Nix
+drake-maye.jpg   <- Drake Maye
+victor-wembanyama.jpg   <- Victor Wembanyama
+luka-doncic.jpg   <- Luka Doncic
+anthony-edwards.jpg   <- Anthony Edwards
+caitlin-clark.jpg   <- Caitlin Clark
+jayson-tatum.jpg   <- Jayson Tatum
+shai-gilgeous-alexander.jpg   <- Shai Gilgeous-Alexander
+nikola-jokic.jpg   <- Nikola Jokic
+cooper-flagg.jpg   <- Cooper Flagg
+stephen-curry.jpg   <- Stephen Curry
+lebron-james.jpg   <- LeBron James
+chet-holmgren.jpg   <- Chet Holmgren
+paige-bueckers.jpg   <- Paige Bueckers
